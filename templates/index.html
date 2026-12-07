@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClubHub · Engineering Club</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="hero">
+    <nav>
+      <span class="logo">Club<b>Hub</b></span>
+      <span class="badge">v{{ version }}</span>
+    </nav>
+    <h1>Learn, build and ship<br>with the engineering club.</h1>
+    <p class="lead">Workshops, hackathons and meetups for every engineering student.</p>
+    <a class="button" href="#events">See upcoming events</a>
+  </header>
+
+  <main id="events">
+    <h2>Upcoming events</h2>
+    <div class="grid">
+      {% for event in events %}
+      <article class="card">
+        <span class="tag">{{ event.tag }}</span>
+        <h3>{{ event.title }}</h3>
+        <p class="when">{{ event.date }}</p>
+        <p class="where">{{ event.place }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </main>
+
+  <footer>
+    ClubHub version <b>{{ version }}</b> · served by the Flask development server
+  </footer>
+</body>
+</html>
