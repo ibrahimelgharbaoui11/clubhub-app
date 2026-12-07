@@ -4,7 +4,7 @@ import os
 
 from flask import Flask, jsonify, render_template
 
-APP_VERSION = "1.0"
+APP_VERSION = "1.1"
 
 # The port comes from the PORT environment variable. If it is not set, we use 8000.
 PORT = int(os.environ.get("PORT", "8000"))
@@ -13,6 +13,7 @@ EVENTS = [
     {"date": "Tuesday · 18:00", "title": "Linux Terminal Workshop", "place": "Lab B12", "tag": "Workshop"},
     {"date": "Thursday · 18:00", "title": "Git & GitHub Clinic", "place": "Lab B12", "tag": "Workshop"},
     {"date": "Saturday · 09:00", "title": "Club Hackathon", "place": "Main hall", "tag": "Hackathon"},
+    {"date": "Wednesday · 18:30", "title": "DevOps Meetup: Deploy Your First App", "place": "Amphi A", "tag": "Meetup"},
 ]
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
